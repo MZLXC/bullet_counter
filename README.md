@@ -1,1 +1,5 @@
-# bullet_counter
+遇到的问题和解决办法
+CMake编译报错找不到源文件；原因：CMakeLists.txt里面的源文件名和实际bullet_counter.cpp不一致。解决办法：通过查询deep seek排除出问题并修改；
+终端命令贴错，目录跑偏；原因：在~/bullet_counter下直接cmake ..;解决办法：先rm -f bullet_counter,再执行cmake ..和make -j。
+第234张图杂物干扰严重引起误检；解决办法：查询AI获得参考值范围，再根据范围自己微调。
+白球遮挡，密集粘连导致漏检或双框，解决办法：保留小半径遮挡目标；单球取距离变换最大点而不是质心；粘连块才做局部峰NMS；最后全局再按主半径去重。
